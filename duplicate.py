@@ -1,0 +1,22 @@
+# dictinary of students(id>details)
+student_data = {
+    "id1": {"name":"sara", "class":"v","subject_interagration": "english,math,science"},
+    "id2": {"name":"David", "class":"v","subject_interagration": "english,math,science"},
+    "id3": {"name":"sara", "class":"v","subject_interagration": "english,math,science"},
+#duplicate of id1
+    "id4": {"name":"saryu", "class":"v","subject_interagration": "english,math,science"},
+}
+
+result = {}
+seen_keys = [] #using a list instead of set
+
+for student_id, details in student_data.items():
+    unique_key = (details["name"], details["class"], details["subject_interagration"])
+
+    if unique_key not in seen_keys:
+        seen_keys.append(unique_key)
+        result[student_id] = details
+
+#print output line by line
+for k, v in result.items():
+    print(k,":", v)
